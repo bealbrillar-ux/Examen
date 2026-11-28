@@ -1,6 +1,6 @@
 package model;
 
-public class Riego extends OrdenJardineria {
+public class Riego extends OrdenJardineria implements Calcular {
 
     private String sistema;
     private String sector;
@@ -34,7 +34,17 @@ public class Riego extends OrdenJardineria {
     }
 
     @Override
-    public void obtenerResumen() {
+    public String obtenerResumen() {
+        return "Riego - Código: " + getCodigo()
+                + ", Descripción: " + getDescripcion()
+                + ", Visitas: " + getCantidadDeVisitas()
+                + ", Sistema: " + getSistema()
+                + ", Sector: " + getSector()
+                + ", Estado: " + getEstado();
+    }
 
+    @Override
+    public double calcularValor() {
+        return 0;
     }
 }

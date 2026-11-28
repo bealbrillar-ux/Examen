@@ -1,28 +1,29 @@
 package model;
 
-public class Poda extends OrdenJardineria {
+public class Poda extends OrdenJardineria implements Calcular {
 
-    private int platas;
+    private int plantas;
     private String altura;
 
-    public Poda(String codigo, String descripcion, int cantidadDeVisitas, String estado, String referencia, int platas, String altura) {
+    public Poda(String codigo, String descripcion, int cantidadDeVisitas,
+                String estado, String referencia, int plantas, String altura) {
         super(codigo, descripcion, cantidadDeVisitas, estado, referencia);
-        this.platas = platas;
+        this.plantas = plantas;
         this.altura = altura;
     }
 
-    public Poda(int platas, String altura) {
+    public Poda(int plantas, String altura) {
         super();
-        this.platas = 0;
+        this.plantas = 0;
         this.altura = "No info";
     }
 
-    public int getPlatas() {
-        return platas;
+    public int getPlantas() {
+        return plantas;
     }
 
-    public void setPlatas(int platas) {
-        this.platas = platas;
+    public void setPlantas(int plantas) {
+        this.plantas = plantas;
     }
 
     public String getAltura() {
@@ -34,7 +35,17 @@ public class Poda extends OrdenJardineria {
     }
 
     @Override
-    public void obtenerResumen() {
+    public String obtenerResumen() {
+        return "Poda - Código: " + getCodigo()
+                + ", Descripción: " + getDescripcion()
+                + ", Visitas: " + getCantidadDeVisitas()
+                + ", Plantas: " + getPlantas()
+                + ", Altura: " + getAltura()
+                + ", Estado: " + getEstado();
+    }
 
+    @Override
+    public double calcularValor() {
+        return 0;
     }
 }

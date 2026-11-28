@@ -64,6 +64,6 @@ public abstract class OrdenJardineria {
         this.referencia = referencia;
     }
 
-    public abstract void obtenerResumen();
+    public abstract String obtenerResumen();
 
 }
