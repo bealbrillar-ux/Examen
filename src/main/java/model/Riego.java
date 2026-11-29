@@ -22,7 +22,12 @@ public class Riego extends OrdenJardineria implements Calcular {
     }
 
     public void setSistema(String sistema) {
-        this.sistema = sistema;
+        if(sistema != null && (sistema.equalsIgnoreCase("GOTEO") || (sistema.equalsIgnoreCase("ASPERSION")))) {
+            this.sistema = sistema.toUpperCase();
+        } else {
+            throw new IllegalArgumentException("Sistema debe ser GOTEO o ASPERSION");
+        }
+
     }
 
     public String getSector() {
@@ -30,7 +35,12 @@ public class Riego extends OrdenJardineria implements Calcular {
     }
 
     public void setSector(String sector) {
-        this.sector = sector;
+        if(sector != null && (sector.equalsIgnoreCase("EXTERIOR") || (sector.equalsIgnoreCase("INTERIOR")))) {
+            this.sector = sector.toUpperCase();
+        } else {
+            throw new IllegalArgumentException("Sector debe ser EXTERIOR O INTERIOR");
+        }
+
     }
 
     @Override
@@ -45,6 +55,19 @@ public class Riego extends OrdenJardineria implements Calcular {
 
     @Override
     public double calcularValor() {
-        return 0;
+        double tarifa =0 ;
+        double recargo = 0;
+        if ("GOTEO".equals(getSistema())) {
+            tarifa = 2000;
+        } else if ("ASPERSION".equals(getSistema())) {
+            tarifa = 3500;
+        }
+        if ("EXTERIOR".equals(getSector())) {
+            recargo = 500;
+        } else if ("INTERIOR".equals(getSector())) {
+            recargo = 0;
+        }
+
+        return  getCantidadDeVisitas() * (tarifa + recargo);
     }
 }

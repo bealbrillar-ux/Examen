@@ -20,7 +20,7 @@ public class Solicitante {
     public String getCodigo() {
         return codigo;
     }
-
+    // falta validación codigo
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
@@ -41,7 +41,7 @@ public class Solicitante {
     }
 
     public void setCorreo(String correo) {
-        if (correo == null ) {
+        if (correo == null || correo.isBlank() || !correo.contains("@") || !correo.contains(".") || correo.contains(" ")) {
             throw  new IllegalArgumentException("Correo inválido");
         }
         this.correo = correo;
