@@ -1,15 +1,15 @@
 package model;
 
-public class Poda extends OrdenJardineria implements Calcular {
+public class Poda extends OrdenJardineria implements Calcular,Resumible {
 
     private int plantas;
     private String altura;
 
     public Poda(String codigo, String descripcion, int cantidadDeVisitas,
-                String estado, String referencia, int plantas, String altura) {
-        super(codigo, descripcion, cantidadDeVisitas, estado, referencia);
-        this.plantas = plantas;
-        this.altura = altura;
+                String estado , int plantas, String altura, Solicitante solicitante) {
+        super(codigo, descripcion, cantidadDeVisitas, estado,solicitante);
+        setPlantas(plantas);
+        setAltura(altura);
     }
 
     public Poda(int plantas, String altura) {

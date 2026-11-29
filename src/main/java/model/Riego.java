@@ -1,14 +1,14 @@
 package model;
 
-public class Riego extends OrdenJardineria implements Calcular {
+public class Riego extends OrdenJardineria implements Calcular,Resumible {
 
     private String sistema;
     private String sector;
 
-    public Riego(String codigo, String descripcion, int cantidadDeVisitas, String estado, String referencia, String sistema, String sector) {
-        super(codigo, descripcion, cantidadDeVisitas, estado, referencia);
-        this.sistema = sistema;
-        this.sector = sector;
+    public Riego(String codigo, String descripcion, int cantidadDeVisitas, String estado , String sistema, String sector, Solicitante solicitante) {
+        super(codigo, descripcion, cantidadDeVisitas, estado,solicitante);
+        setSistema(sistema);
+        setSector(sector);
     }
 
     public Riego(String sistema, String sector) {

@@ -6,22 +6,27 @@ public abstract class OrdenJardineria {
     private String descripcion;
     private int cantidadDeVisitas;
     private String estado;
-    private String referencia;
+    private Solicitante solicitante;
 
-    public OrdenJardineria(String codigo, String descripcion, int cantidadDeVisitas, String estado, String referencia) {
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantidadDeVisitas = cantidadDeVisitas;
-        this.estado = estado;
-        this.referencia = referencia;
+    private static int contador = 1;
+
+    public OrdenJardineria(String codigo, String descripcion, int cantidadDeVisitas, String estado, Solicitante solicitante) {
+
+        this.codigo = String.format("JAR-%04d", contador);
+        contador++;
+
+        setDescripcion(descripcion);
+        setCantidadDeVisitas(cantidadDeVisitas);
+        setEstado(estado);
+        this.solicitante = solicitante;
     }
 
     public OrdenJardineria() {
         this.codigo = "No info";
         this.descripcion = "No info";
         this.cantidadDeVisitas = 0;
-        this.estado = "Pendiente";
-        this.referencia = "No info";
+        this.estado = "PENDIENTE";
+        this.solicitante = null;
     }
 
     public String getCodigo() {
@@ -29,14 +34,25 @@ public abstract class OrdenJardineria {
     }
 
     public void setCodigo(String codigo) {
+        if (codigo == null || !codigo.startsWith("ENT-") || codigo.length() != 8) {
+            throw new IllegalArgumentException("Código inválido");
+        }
+        for (int i = 4; i < 8; i++) {
+            if (!Character.isDigit(codigo.charAt(i))) {
+                throw new IllegalArgumentException("Debe contener cuatro dígitos.");
+            }
+        }
+
         this.codigo = codigo;
     }
-
     public String getDescripcion() {
         return descripcion;
     }
 
     public void setDescripcion(String descripcion) {
+        if (descripcion == null || descripcion.isBlank()) {
+            throw new IllegalArgumentException("descripcion no debe estar vacía.");
+        }
         this.descripcion = descripcion;
     }
 
@@ -45,7 +61,11 @@ public abstract class OrdenJardineria {
     }
 
     public void setCantidadDeVisitas(int cantidadDeVisitas) {
-        this.cantidadDeVisitas = cantidadDeVisitas;
+        if(cantidadDeVisitas >= 1 && cantidadDeVisitas <= 100) {
+            this.cantidadDeVisitas = cantidadDeVisitas;
+        } else {
+            throw new IllegalArgumentException("La cantidad de visitas debe estar entre 1 y 100");
+        }
     }
 
     public String getEstado() {
@@ -53,17 +73,25 @@ public abstract class OrdenJardineria {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        if(estado != null && (estado.equalsIgnoreCase("PENDIENTE") || (estado.equalsIgnoreCase("EN PROCESO")
+                || (estado.equalsIgnoreCase("FINALIZADA"))))){
+            this.estado = estado.toUpperCase();
+        } else {
+            throw new IllegalArgumentException("El estado debe ser PENDIENTE, EN PROCESO o FINALIZADA");
+        }
     }
 
-    public String getReferencia() {
-        return referencia;
+    public Solicitante getSolicitante() {
+        return solicitante;
     }
 
-    public void setReferencia(String referencia) {
-        this.referencia = referencia;
+    public void setSolicitante(Solicitante solicitante) {
+        if (solicitante != null) {
+            this.solicitante = solicitante;
+        }else {
+            throw new IllegalArgumentException("El solicitante no puede estar vacío.");
+        }
     }
 
-    public abstract String obtenerResumen();
 
 }

@@ -4,9 +4,13 @@ public class Solicitante {
      private String codigo;
      private String nombre;
      private String correo;
+    private static int contador = 1;
 
     public Solicitante(String codigo, String nombre, String correo) {
-        this.codigo = codigo;
+
+        this.codigo = String.format("ENT-%04d", contador);
+        contador++;
+
         this.nombre = nombre;
         this.correo = correo;
     }
@@ -30,8 +34,8 @@ public class Solicitante {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || correo.isBlank()) {
-            throw new IllegalArgumentException("Nombre obligatorioo");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre obligatorio");
         }
         this.nombre = nombre;
     }
