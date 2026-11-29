@@ -23,7 +23,12 @@ public class Poda extends OrdenJardineria implements Calcular {
     }
 
     public void setPlantas(int plantas) {
-        this.plantas = plantas;
+        if(plantas >= 1 && plantas <= 500) {
+            this.plantas = plantas;
+        } else {
+            throw new IllegalArgumentException("Plantas debe estar entre 1 y 500");
+        }
+
     }
 
     public String getAltura() {
@@ -31,7 +36,11 @@ public class Poda extends OrdenJardineria implements Calcular {
     }
 
     public void setAltura(String altura) {
-        this.altura = altura;
+         if(altura != null && (altura.equalsIgnoreCase("ALTA") || (altura.equalsIgnoreCase("BAJA")))) {
+             this.altura = altura.toUpperCase();
+         } else {
+             throw new IllegalArgumentException("Altura debe ser ALTA o BAJA");
+         }
     }
 
     @Override
@@ -46,6 +55,14 @@ public class Poda extends OrdenJardineria implements Calcular {
 
     @Override
     public double calcularValor() {
-        return 0;
+        double valor = 0;
+        if("ALTA".equals(getAltura())) {
+            valor = getCantidadDeVisitas() * getPlantas() * 150;
+        } else if ("BAJA".equals(getAltura())) {
+            valor = getCantidadDeVisitas() * getPlantas() * 50;
+
+        }
+            return valor;
     }
+
 }
