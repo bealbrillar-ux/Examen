@@ -4,10 +4,10 @@ import java.sql.*;
 
 public class ConexionMySQL {
     private static final String URL =
-            "jdbc:mysql://localhost:3306/NOMBRE_BASE_DATOS" +
+            "jdbc:mysql://localhost:3306/verde_urbano" +
                     "?useSSL=false&serverTimezone=America/Santiago";
-    private static final String USUARIO = "USUARIO_MYSQL";
-    private static final String CLAVE = "CLAVE_MYSQL";
+    private static final String USUARIO = "alumno_java";
+    private static final String CLAVE = "Duoc2026";
 
     private ConexionMySQL() {}
 
