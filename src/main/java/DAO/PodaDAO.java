@@ -1,39 +1,43 @@
 package DAO;
-
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import Conexion.ConexionMySQL;
 import model.Poda;
-
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class PodaDAO implements JardineriaDAO<Poda> {
 
-    private final String nombreArchivo = "JardineriaPoda.json";
-    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    private Poda mapear(ResultSet rs) throws SQLException {
+        // String codigo = rs.getString("codigo");
+        int tipo = rs.getInt("tipo");
+        if (tipo==1){
+            return new Poda()
+        }else{
+            return new Poda()
+        }
+
+        return null;
+    }
 
     @Override
     public ArrayList<Poda> leer() throws IOException {
-        ArrayList<Poda> lista = new ArrayList<Poda>();
-        File archivo = new File(nombreArchivo);
-        if (!archivo.exists()) {
-            return lista;
-        }
-        try (FileReader lector = new FileReader(archivo)) {
-            Poda[]datos =gson.fromJson(lector,Poda[].class);
-            if (datos != null) {
-                for (Poda v : datos) {
-                    lista.add(v);
-                }
+        ArrayList<Poda> datos = new ArrayList<>();
+        String sql = "SELECT  FROM tabla";
+        try (Connection cn = ConexionMySQL.abrir();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                datos.add(mapear(rs));
             }
-        }catch (RuntimeException error){
-            throw new IOException("Archivo JardineriaPoda.json no encontrado"+
-                    error.getMessage(),error);
+            return datos;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        return lista;
     }
+
 
     @Override
     public void guardar(ArrayList<Poda> jardineria) throws IOException {
