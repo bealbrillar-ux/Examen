@@ -1,6 +1,6 @@
 package model;
 
-public abstract class OrdenJardineria {
+public abstract class   OrdenJardineria {
 
     private String codigo;
     private String descripcion;

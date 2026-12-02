@@ -6,14 +6,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public interface JardineriaDAO<T> {
+public interface JardineriaDAO {
 
     List<OrdenJardineria> listar();
-
     void guardar(OrdenJardineria item);
-
     void actualizar(OrdenJardineria item);
-
     void eliminar(String codigo);
 
 }

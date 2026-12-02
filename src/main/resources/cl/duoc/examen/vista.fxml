@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="java.lang.ModuleLayer.Controller">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.Controller">
    <top>
       <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 12;" text="VerdeUrbano Servicio de jardinería" />
    </top>
@@ -55,15 +55,15 @@
             </HBox>
             <HBox spacing="15.0">
                <children>
-                  <Button fx:id="btnAgregar" mnemonicParsing="false" text="Agregar" />
-                  <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
-                  <Button fx:id="btnLimpiar" mnemonicParsing="false" text="Limpiar" />
+                  <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#agregar" text="Agregar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
                </children>
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </HBox>
-            <TableView prefHeight="140.0" VBox.vgrow="ALWAYS">
+            <TableView fx:id="idtabla" prefHeight="140.0" VBox.vgrow="ALWAYS">
               <columns>
                   <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
                   <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
@@ -71,6 +71,9 @@
                 <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
                 <TableColumn fx:id="colValor" prefWidth="75.0" text="Valor" />
               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
             </TableView>
             <Label fx:id="txtMensajes" text="Bienvenido" />
          </children>
