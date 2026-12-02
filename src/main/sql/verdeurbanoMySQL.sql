@@ -17,7 +17,7 @@ CREATE TABLE orden_jardineria (
     descripcion VARCHAR(255) NOT NULL,
     cantidad_visitas INT NOT NULL,
     estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
-    tipo VARCHAR(10) NOT NULL,
+    tipo INT NOT NULL,
     codigo_solicitante VARCHAR(8) NOT NULL,
     
 
@@ -37,5 +37,5 @@ CREATE TABLE orden_jardineria (
     CONSTRAINT chk_orden_descripcion CHECK (CHAR_LENGTH(TRIM(descripcion)) > 0),
     CONSTRAINT chk_orden_visitas CHECK (cantidad_visitas BETWEEN 1 AND 100),
     CONSTRAINT chk_orden_estado CHECK (estado IN ('PENDIENTE', 'EN PROCESO', 'FINALIZADA')),
-    CONSTRAINT chk_orden_tipo CHECK (tipo IN ('PODA', 'RIEGO'))
+    CONSTRAINT chk_orden_tipo CHECK (tipo IN (1, 2))
 ) ENGINE=InnoDB;
