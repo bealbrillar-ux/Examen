@@ -8,17 +8,16 @@ public abstract class   OrdenJardineria {
     private String estado;
     private Solicitante solicitante;
 
-    private static int contador = 1;
+
 
     public OrdenJardineria(String codigo, String descripcion, int cantidadDeVisitas, String estado, Solicitante solicitante) {
 
-        this.codigo = String.format("JAR-%04d", contador);
-        contador++;
+        setCodigo(codigo);
 
         setDescripcion(descripcion);
         setCantidadDeVisitas(cantidadDeVisitas);
-        setEstado(estado);
-        this.solicitante = solicitante;
+        asignarEstado(estado);
+        setSolicitante(solicitante);
     }
 
     public OrdenJardineria() {
@@ -33,18 +32,14 @@ public abstract class   OrdenJardineria {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.startsWith("ENT-") || codigo.length() != 8) {
-            throw new IllegalArgumentException("Código inválido");
-        }
-        for (int i = 4; i < 8; i++) {
-            if (!Character.isDigit(codigo.charAt(i))) {
-                throw new IllegalArgumentException("Debe contener cuatro dígitos.");
-            }
+    private void setCodigo(String codigo) {
+        if (codigo == null || !codigo.matches("JAR-[0-9]{4}")) {
+            throw new IllegalArgumentException("El código debe tener el formato JAR-0000.");
         }
 
         this.codigo = codigo;
     }
+
     public String getDescripcion() {
         return descripcion;
     }
@@ -73,14 +68,29 @@ public abstract class   OrdenJardineria {
     }
 
     public void setEstado(String estado) {
-        if(estado != null && (estado.equalsIgnoreCase("PENDIENTE") || (estado.equalsIgnoreCase("EN PROCESO")
-                || (estado.equalsIgnoreCase("FINALIZADA"))))){
-            this.estado = estado.toUpperCase();
-        } else {
-            throw new IllegalArgumentException("El estado debe ser PENDIENTE, EN PROCESO o FINALIZADA");
+        boolean iniciaProceso = "PENDIENTE".equals(this.estado)
+                && "EN PROCESO".equalsIgnoreCase(estado);
+
+        boolean finalizaOrden = "EN PROCESO".equals(this.estado)
+                && "FINALIZADA".equalsIgnoreCase(estado);
+
+        if (!iniciaProceso && !finalizaOrden) {
+            throw new IllegalStateException("Solo se permite avanzar al estado siguiente.");
         }
+
+        asignarEstado(estado);
     }
 
+    private void asignarEstado(String estado) {
+        if ("PENDIENTE".equalsIgnoreCase(estado)
+                || "EN PROCESO".equalsIgnoreCase(estado)
+                || "FINALIZADA".equalsIgnoreCase(estado)) {
+            this.estado = estado.toUpperCase();
+        } else {
+            throw new IllegalArgumentException(
+                    "El estado debe ser PENDIENTE, EN PROCESO o FINALIZADA.");
+        }
+    }
     public Solicitante getSolicitante() {
         return solicitante;
     }
