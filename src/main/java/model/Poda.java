@@ -1,6 +1,6 @@
 package model;
 
-public class Poda extends OrdenJardineria implements Calcular,Resumible {
+public class Poda extends OrdenJardineria implements Resumible {
 
     private int plantas;
     private String altura;

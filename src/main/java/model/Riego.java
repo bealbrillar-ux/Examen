@@ -1,6 +1,6 @@
 package model;
 
-public class Riego extends OrdenJardineria implements Calcular,Resumible {
+public class Riego extends OrdenJardineria implements Resumible {
 
     private String sistema;
     private String sector;

@@ -93,5 +93,5 @@ public abstract class OrdenJardineria {
         }
     }
 
-
+    public abstract double calcularValor();
 }
