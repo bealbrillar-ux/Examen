@@ -8,88 +8,129 @@ import java.util.List;
 
 public class jardineriaMySQLDAO implements JardineriaDAO {
 
-    //TIPO
-    private int tipoId(OrdenJardineria jar) {
+    private int tipo(OrdenJardineria jar) {
         if (jar instanceof Poda) return 1;
         if (jar instanceof Riego) return 2;
-        throw new PersistenciaException("Tipo de material no admitido.");
+        throw new PersistenciaException("Tipo de orden no admitido.");
+    }
+
+    private OrdenJardineria mapear(ResultSet rs) throws SQLException {
+        String codigo = rs.getString("codigo");
+        String descripcion = rs.getString("descripcion");
+        int visitas = rs.getInt("cantidad_visitas");
+        String estado = rs.getString("estado");
+        int tipo = rs.getInt("tipo");
+
+        Solicitante sol = new Solicitante();
+        sol.setCodigo(rs.getString("codigo_solicitante"));
+
+        if (tipo == 1) {
+            int plantas = rs.getInt("plantas");
+            String altura = rs.getString("altura");
+            return new Poda(codigo, descripcion, visitas, estado, plantas, altura, sol);
+        } else if (tipo == 2) {
+            String sistema = rs.getString("sistema");
+            String sector = rs.getString("sector");
+            return new Riego(codigo, descripcion, visitas, estado, sistema, sector, sol);
+        }
+        throw new PersistenciaException("Tipo de orden no admitido.");
+    }
+
+    private void asignar(PreparedStatement ps, OrdenJardineria item) throws SQLException {
+        ps.setString(1, item.getCodigo());
+        ps.setString(2, item.getDescripcion());
+        ps.setInt(3, item.getCantidadDeVisitas());
+        ps.setString(4, item.getEstado());
+        ps.setInt(5, tipo(item));
+        ps.setString(6, item.getSolicitante().getCodigo());
+        if (item instanceof Poda poda) {
+            ps.setInt(7, poda.getPlantas());
+            ps.setString(8, poda.getAltura());
+            ps.setNull(9, Types.VARCHAR);
+            ps.setNull(10, Types.VARCHAR);
+        } else if (item instanceof Riego riego) {
+            ps.setNull(7, Types.INTEGER);
+            ps.setNull(8, Types.VARCHAR);
+            ps.setString(9, riego.getSistema());
+            ps.setString(10, riego.getSector());
+        }
     }
 
     @Override
     public List<OrdenJardineria> listar() {
-        List<OrdenJardineria> lista = new ArrayList<>();
-        try {
-            Connection cn = ConexionMySQL.abrir();
-            String query = "SELECT * FROM tabla"; // <--- como se llama la tabla de los datos? y las de los tipos? AGREGAR QUERY
-            PreparedStatement ps = cn.prepareStatement(query);
-            ResultSet rs = ps.executeQuery();
-
+        List<OrdenJardineria> datos = new ArrayList<>();
+        String sql = "SELECT codigo, descripcion, cantidad_visitas, estado, tipo, " +
+                "codigo_solicitante, plantas, altura, sistema, sector " +
+                "FROM orden_jardineria ORDER BY codigo";
+        try (Connection cn = ConexionMySQL.abrir();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                String tipo = rs.getString("tipo");
-                OrdenJardineria jar;
-                if (tipo.equals("Poda")) {
-                    jar = new Poda(rs.getString("codigo"), rs.getString("descripcion"), rs.getInt("cantidadDeVisitas"),
-                            rs.getString("estado"), rs.getInt("plantas"), rs.getString("altura"),
-                            rs.getObject("codigo_solicitante", Solicitante.class));
-                } else if (tipo.equals("Riego")) {
-                    jar = new Riego(rs.getString("codigo"), rs.getString("descripcion"), rs.getInt("cantidadDeVisitas"),
-                            rs.getString("estado"), rs.getString("sistema"), rs.getString("sector"),
-                            rs.getObject("codigo_solicitante", Solicitante.class));
-                } else {
-                    throw new PersistenciaException("Tipo de material no admitido.");
-                }
-                lista.add(jar);
+                datos.add(mapear(rs));
             }
-        } catch (SQLException error) {
-            throw new RuntimeException("Error al ejecutar el listar", error);
+            return datos;
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al listar", e);
         }
-        return lista;
     }
 
     @Override
     public void guardar(OrdenJardineria item) {
-        try {
-            Connection cn = ConexionMySQL.abrir();
-            String query = "INSERT INTO tabla"; // <--- como se llama la tabla de los datos? y las de los tipos? AGREGAR QUERY
-            PreparedStatement ps = cn.prepareStatement(query);
-            //ps.setString(1, item.getCodigo()); <--- ver orden y datos
-            //ps.setString(2, item.getNombre());
-            //ps.setDouble(3, item.getPrecioBase());
-            //ps.setString(4, item.getDetalle());
-            //ps.setInt(5, tipoId(item));
-            //ps.executeUpdate();
-        } catch (SQLException error) {
-            throw new RuntimeException("Error al guardar elementos",error);
+        String sql = "INSERT INTO orden_jardineria " +
+                "(codigo, descripcion, cantidad_visitas, estado, tipo, " +
+                "codigo_solicitante, plantas, altura, sistema, sector) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection cn = ConexionMySQL.abrir();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            asignar(ps, item);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al guardar", e);
         }
     }
-
     @Override
     public void actualizar(OrdenJardineria item) {
-        try {
-            Connection cn = ConexionMySQL.abrir();
-            String query = "UPDATE tabla"; // <--- como se llama la tabla de los datos? y las de los tipos? AGREGAR QUERY
-            PreparedStatement ps = cn.prepareStatement(query);
-            //ps.setString(1, item.getNombre());
-            //ps.setDouble(2, item.getPrecioBase());
-            //ps.setString(3, item.getDetalle());
-            //ps.setInt(4, tipoId(item));
-            //ps.setString(5, item.getCodigo());
-            //ps.executeUpdate();
-        } catch (SQLException error) {
-            throw new RuntimeException("Error al actualizar",error);
+        String sql = "UPDATE orden_jardineria SET " +
+                "descripcion=?, cantidad_visitas=?, estado=?, tipo=?, " +
+                "codigo_solicitante=?, plantas=?, altura=?, sistema=?, sector=? " +
+                "WHERE codigo=?";
+        try (Connection cn = ConexionMySQL.abrir();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, item.getDescripcion());
+            ps.setInt(2, item.getCantidadDeVisitas());
+            ps.setString(3, item.getEstado());
+            ps.setInt(4, tipo(item));
+            ps.setString(5, item.getSolicitante().getCodigo());
+            if (item instanceof Poda poda) {
+                ps.setInt(6, poda.getPlantas());
+                ps.setString(7, poda.getAltura());
+                ps.setNull(8, Types.VARCHAR);
+                ps.setNull(9, Types.VARCHAR);
+            } else if (item instanceof Riego riego) {
+                ps.setNull(6, Types.INTEGER);
+                ps.setNull(7, Types.VARCHAR);
+                ps.setString(8, riego.getSistema());
+                ps.setString(9, riego.getSector());
+            }
+            ps.setString(10, item.getCodigo());
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("Código inexistente");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar", e);
         }
     }
-
     @Override
     public void eliminar(String codigo) {
-        try {
-            Connection cn = ConexionMySQL.abrir();
-            String query = "DELETE FROM tabla"; // <--- como se llama la tabla de los datos? y las de los tipos? AGREGAR QUERY
-            PreparedStatement ps = cn.prepareStatement(query);
-            //ps.setString(1, codigo);
-            //ps.executeUpdate();
-        } catch (SQLException error) {
-            throw new RuntimeException("Error al eliminar",error);
+        String sql = "DELETE FROM orden_jardineria WHERE codigo=?";
+        try (Connection cn = ConexionMySQL.abrir();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("Código inexistente");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar", e);
         }
     }
 }
