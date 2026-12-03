@@ -20,13 +20,7 @@ public abstract class   OrdenJardineria {
         setSolicitante(solicitante);
     }
 
-    public OrdenJardineria() {
-        this.codigo = "No info";
-        this.descripcion = "No info";
-        this.cantidadDeVisitas = 0;
-        this.estado = "PENDIENTE";
-        this.solicitante = null;
-    }
+
 
     public String getCodigo() {
         return codigo;
@@ -68,6 +62,15 @@ public abstract class   OrdenJardineria {
     }
 
     public void setEstado(String estado) {
+
+        if ("FINALIZADA".equals(this.estado)) {
+            throw new IllegalStateException("Una orden finalizada no puede modificarse");
+        }
+
+        if (this.estado.equalsIgnoreCase(estado)) {
+            return;
+        }
+
         boolean iniciaProceso = "PENDIENTE".equals(this.estado)
                 && "EN PROCESO".equalsIgnoreCase(estado);
 

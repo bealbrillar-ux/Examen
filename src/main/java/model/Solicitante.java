@@ -4,15 +4,13 @@ public class Solicitante {
      private String codigo;
      private String nombre;
      private String correo;
-    private static int contador = 1;
+
 
     public Solicitante(String codigo, String nombre, String correo) {
 
-        this.codigo = String.format("ENT-%04d", contador);
-        contador++;
-
-        this.nombre = nombre;
-        this.correo = correo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
     public Solicitante() {
@@ -24,8 +22,11 @@ public class Solicitante {
     public String getCodigo() {
         return codigo;
     }
-    // falta validación codigo
+
     public void setCodigo(String codigo) {
+        if(codigo == null || !codigo.matches("ENT-[0-9]{4}")){
+            throw  new IllegalArgumentException("Codigo inválido. Formato ENT-0001");
+        }
         this.codigo = codigo;
     }
 

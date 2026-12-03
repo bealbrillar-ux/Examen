@@ -11,10 +11,10 @@ public class Riego extends OrdenJardineria implements Resumible {
         setSector(sector);
     }
 
-    public Riego(String sistema, String sector) {
-        super();
-        this.sistema = "No info";
-        this.sector = "No info";
+    public Riego(String codigo, String descripcion, int cantidadDeVisitas, String sistema, String sector, Solicitante solicitante) {
+
+        this(codigo, descripcion, cantidadDeVisitas, "PENDIENTE", sistema, sector, solicitante);
+
     }
 
     public String getSistema() {
@@ -22,10 +22,10 @@ public class Riego extends OrdenJardineria implements Resumible {
     }
 
     public void setSistema(String sistema) {
-        if(sistema != null && (sistema.equalsIgnoreCase("GOTEO") || (sistema.equalsIgnoreCase("ASPERSION")))) {
+        if(sistema != null && (sistema.equalsIgnoreCase("GOTEO") || (sistema.equalsIgnoreCase("ASPERSIÓN")))) {
             this.sistema = sistema.toUpperCase();
         } else {
-            throw new IllegalArgumentException("Sistema debe ser GOTEO o ASPERSION");
+            throw new IllegalArgumentException("Sistema debe ser GOTEO o ASPERSIÓN");
         }
 
     }
