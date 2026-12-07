@@ -4,21 +4,26 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.Controller">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity"
+            minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="500.0" prefWidth="700.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.Controller">
    <top>
-      <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 12;" text="VerdeUrbano Servicio de jardinería" />
+      <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-padding: 15;" text="VerdeUrbano Servicio de jardinería" />
    </top>
    <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-padding: 12;">
+      <VBox spacing="15.0" style="-fx-padding: 10;">
          <children>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <GridPane hgap="5.0" vgap="5.0">
+                  <GridPane hgap="15.0" vgap="20.0">
                     <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="81.0" />
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="119.0" minWidth="10.0" prefWidth="119.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="54.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="149.0" minWidth="10.0" prefWidth="146.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="54.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="149.0" minWidth="10.0" prefWidth="146.0" />
                     </columnConstraints>
                     <rowConstraints>
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -29,7 +34,7 @@
                     </rowConstraints>
                      <children>
                         <Label text="Tipo:" />
-                        <ComboBox fx:id="cmbTipo" prefWidth="150.0" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cmbTipo" onAction="#cambiarTipo" prefWidth="150.0" GridPane.columnIndex="1" />
                         <Label text="Descripción:" GridPane.rowIndex="1" />
                         <TextField fx:id="txfDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Cnt de plantas" GridPane.rowIndex="2" />

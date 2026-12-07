@@ -7,6 +7,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -199,7 +200,7 @@ public class Controller {
             dao.guardar(nueva);
             lista.clear();
             lista.addAll(dao.listar());
-            limpiarFormulario();
+            limpiar();
             mostrar("Registrado correctamente.",false);
         } catch (IllegalArgumentException error) {
             mostrar(error.getMessage(), true);
@@ -219,20 +220,6 @@ public class Controller {
     }
 
     @FXML
-    public void limpiarFormulario() {
-        txfCodigo.clear();
-        txfNombre.clear();
-        txfCorreo.clear();
-        txfDescripcion.clear();
-        txfPlantas.clear();
-        cmbAltura.setValue(null);
-        cmbSistema.setValue(null);
-        cmbSector.setValue(null);
-        cmbTipo.getSelectionModel().selectFirst();
-        cambiarTipo();
-    }
-
-    @FXML
     public void eliminar() {
         OrdenJardineria elegido = idtabla.getSelectionModel().getSelectedItem();
         if (elegido == null) {
@@ -248,5 +235,19 @@ public class Controller {
         } catch (Exception error) {
             mostrar("Error al eliminar: " + error.getMessage(), true);
         }
+    }
+
+    public void limpiar() {
+        txfCodigo.clear();
+        txfNombre.clear();
+        txfCorreo.clear();
+        txfDescripcion.clear();
+        txfPlantas.clear();
+        cmbAltura.setValue(null);
+        cmbSistema.setValue(null);
+        cmbSector.setValue(null);
+        cmbTipo.getSelectionModel().selectFirst();
+        cambiarTipo();
+
     }
 }
