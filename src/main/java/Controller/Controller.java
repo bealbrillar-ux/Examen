@@ -7,7 +7,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -48,10 +47,10 @@ public class Controller {
     @FXML
     public void initialize() {
 
-        cmbTipo.getItems().addAll("Poda", "Riego");
-        cmbAltura.getItems().addAll("Baja", "Alta");
-        cmbSistema.getItems().addAll("Aspersión", "Goteo");
-        cmbSector.getItems().addAll("Exterior", "Interior");
+        cmbTipo.getItems().addAll("PODA", "RIEGO");
+        cmbAltura.getItems().addAll("BAJA", "ALTA");
+        cmbSistema.getItems().addAll("ASPERSION", "GOTEO");
+        cmbSector.getItems().addAll("EXTERIOR", "INTERIOR");
 
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
@@ -59,15 +58,15 @@ public class Controller {
         colTipo.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
                         cellData.getValue() instanceof Poda
-                                ? "Poda"
-                                : "Riego"
+                                ? "PODA"
+                                : "RIEGO"
                 )
         );
 
         colEntidad.setCellValueFactory(cellData -> {
             Solicitante solicitante = cellData.getValue().getSolicitante();
             if (solicitante != null) {
-                return new SimpleStringProperty(solicitante.getNombre());
+                return new SimpleStringProperty(solicitante.getCodigo());
             }
             return new SimpleStringProperty("");
         });
@@ -97,8 +96,8 @@ public class Controller {
 
     @FXML
     public void cambiarTipo() {
-        boolean tipoPoda = "Poda".equals(cmbTipo.getValue());
-        boolean tipoRiego = "Riego".equals(cmbTipo.getValue());
+        boolean tipoPoda = "PODA".equals(cmbTipo.getValue());
+        boolean tipoRiego = "RIEGO".equals(cmbTipo.getValue());
 
         txfPlantas.setDisable(!tipoPoda);
         cmbAltura.setDisable(!tipoPoda);
@@ -131,7 +130,7 @@ public class Controller {
         String codigoOrden = generarCodigoOrden();
         int cantidadDeVisitas = 1;
         String estado = "Pendiente";
-        if ("Poda".equals(tipo)) {
+        if ("PODA".equals(tipo)) {
             String plantasTexto = txfPlantas.getText().trim();
             String altura = cmbAltura.getValue();
             if (plantasTexto.isEmpty()) {
@@ -158,7 +157,7 @@ public class Controller {
                     solicitante
             );
         }
-        if ("Riego".equals(tipo)) {
+        if ("RIEGO".equals(tipo)) {
             String sistema = cmbSistema.getValue();
             String sector = cmbSector.getValue();
             if (sistema == null) {throw new IllegalArgumentException

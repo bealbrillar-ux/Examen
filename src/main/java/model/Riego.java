@@ -22,7 +22,7 @@ public class Riego extends OrdenJardineria implements Resumible {
     }
 
     public void setSistema(String sistema) {
-        if(sistema != null && (sistema.equalsIgnoreCase("GOTEO") || (sistema.equalsIgnoreCase("ASPERSIÓN")))) {
+        if(sistema != null && (sistema.equalsIgnoreCase("GOTEO") || (sistema.equalsIgnoreCase("ASPERSION")))) {
             this.sistema = sistema.toUpperCase();
         } else {
             throw new IllegalArgumentException("Sistema debe ser GOTEO o ASPERSIÓN");

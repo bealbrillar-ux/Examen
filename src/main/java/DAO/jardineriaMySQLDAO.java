@@ -23,6 +23,8 @@ public class jardineriaMySQLDAO implements JardineriaDAO {
 
         Solicitante sol = new Solicitante();
         sol.setCodigo(rs.getString("codigo_solicitante"));
+        sol.setNombre(rs.getString("nombre"));
+        sol.setCorreo(rs.getString("correo"));
 
         if (tipo == 1) {
             int plantas = rs.getInt("plantas");
@@ -59,9 +61,14 @@ public class jardineriaMySQLDAO implements JardineriaDAO {
     @Override
     public List<OrdenJardineria> listar() {
         List<OrdenJardineria> datos = new ArrayList<>();
-        String sql = "SELECT codigo, descripcion, cantidad_visitas, estado, tipo, " +
-                "codigo_solicitante, plantas, altura, sistema, sector " +
-                "FROM orden_jardineria ORDER BY codigo";
+        String sql = "SELECT o.codigo, o.descripcion, o.cantidad_visitas, "
+                + "o.estado, o.tipo, o.codigo_solicitante, "
+                + "o.plantas, o.altura, o.sistema, o.sector, "
+                + "s.nombre, s.correo "
+                + "FROM orden_jardineria o "
+                + "INNER JOIN solicitante s "
+                + "ON o.codigo_solicitante = s.codigo "
+                + "ORDER BY o.codigo";
         try (Connection cn = ConexionMySQL.abrir();
              PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -76,18 +83,37 @@ public class jardineriaMySQLDAO implements JardineriaDAO {
 
     @Override
     public void guardar(OrdenJardineria item) {
-        String sql = "INSERT INTO orden_jardineria " +
-                "(codigo, descripcion, cantidad_visitas, estado, tipo, " +
-                "codigo_solicitante, plantas, altura, sistema, sector) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection cn = ConexionMySQL.abrir();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
-            asignar(ps, item);
-            ps.executeUpdate();
+        String sqlSol = "INSERT INTO solicitante (codigo, nombre, correo) VALUES (?, ?, ?) "
+                + "ON DUPLICATE KEY UPDATE nombre = VALUES(nombre), correo = VALUES(correo)";
+        String sqlOrden = "INSERT INTO orden_jardineria "
+                + "(codigo, descripcion, cantidad_visitas, estado, tipo, "
+                + "codigo_solicitante, plantas, altura, sistema, sector) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection cn = ConexionMySQL.abrir()) {
+            cn.setAutoCommit(false);
+            try (PreparedStatement psSol = cn.prepareStatement(sqlSol);
+                 PreparedStatement psOrd = cn.prepareStatement(sqlOrden)) {
+
+                Solicitante s = item.getSolicitante();
+                psSol.setString(1, s.getCodigo());
+                psSol.setString(2, s.getNombre());
+                psSol.setString(3, s.getCorreo());
+                psSol.executeUpdate();
+
+                asignar(psOrd, item);
+                psOrd.executeUpdate();
+
+                cn.commit();
+            } catch (SQLException e) {
+                cn.rollback();
+                throw e;
+            }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al guardar", e);
+            throw new PersistenciaException("Error al guardar: " + e.getMessage(), e);
         }
     }
+
     @Override
     public void actualizar(OrdenJardineria item) {
         String sql = "UPDATE orden_jardineria SET " +

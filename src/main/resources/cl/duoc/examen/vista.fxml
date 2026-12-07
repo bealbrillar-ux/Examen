@@ -4,12 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity"
-            minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="500.0" prefWidth="700.0"
-            xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controller.Controller">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.Controller">
    <top>
       <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-padding: 15;" text="VerdeUrbano Servicio de jardinería" />
    </top>
@@ -36,20 +31,20 @@
                         <Label text="Tipo:" />
                         <ComboBox fx:id="cmbTipo" onAction="#cambiarTipo" prefWidth="150.0" GridPane.columnIndex="1" />
                         <Label text="Descripción:" GridPane.rowIndex="1" />
-                        <TextField fx:id="txfDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txfDescripcion" promptText="Poda de árboles en plaza central" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Cnt de plantas" GridPane.rowIndex="2" />
-                        <TextField fx:id="txfPlantas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="txfPlantas" promptText="1-500" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                         <Label text="Sistema:" GridPane.rowIndex="3" />
                         <ComboBox fx:id="cmbSistema" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                         <Label text="Nombre:" GridPane.columnIndex="2" />
-                        <TextField fx:id="txfNombre" GridPane.columnIndex="3" />
+                        <TextField fx:id="txfNombre" promptText="Juan Perez" GridPane.columnIndex="3" />
                         <Label text="Correo:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                        <TextField fx:id="txfCorreo" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <TextField fx:id="txfCorreo" promptText="JuanPerez@gmail.com" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                         <Label text="Altura:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                         <ComboBox fx:id="cmbAltura" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                         <Label text="Sector" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                         <ComboBox fx:id="cmbSector" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-                        <TextField fx:id="txfCodigo" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <TextField fx:id="txfCodigo" promptText="ENT-0001" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <Label text="Codigo user:" GridPane.rowIndex="4" />
                      </children>
                      <HBox.margin>
