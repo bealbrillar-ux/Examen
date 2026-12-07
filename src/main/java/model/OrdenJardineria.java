@@ -66,17 +66,14 @@ public abstract class   OrdenJardineria {
         if ("FINALIZADA".equals(this.estado)) {
             throw new IllegalStateException("Una orden finalizada no puede modificarse");
         }
-
         if (this.estado.equalsIgnoreCase(estado)) {
             return;
         }
-
         boolean iniciaProceso = "PENDIENTE".equals(this.estado)
                 && "EN PROCESO".equalsIgnoreCase(estado);
 
         boolean finalizaOrden = "EN PROCESO".equals(this.estado)
                 && "FINALIZADA".equalsIgnoreCase(estado);
-
         if (!iniciaProceso && !finalizaOrden) {
             throw new IllegalStateException("Solo se permite avanzar al estado siguiente.");
         }

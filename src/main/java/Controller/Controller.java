@@ -1,7 +1,7 @@
+
 package Controller;
 
-import DAO.JardineriaDAO;
-import DAO.jardineriaMySQLDAO;
+import Repository.Repository;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -17,6 +17,7 @@ import model.Riego;
 import model.Solicitante;
 
 public class Controller {
+
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txfDescripcion;
     @FXML private ComboBox<String> cmbSistema;
@@ -40,21 +41,23 @@ public class Controller {
 
     @FXML private Label txtMensajes;
 
-    private final JardineriaDAO dao = new jardineriaMySQLDAO();
-    private ObservableList<OrdenJardineria> lista = FXCollections.observableArrayList();
+    private final Repository repository = new Repository();
 
+    private ObservableList<OrdenJardineria> lista = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-
         cmbTipo.getItems().addAll("PODA", "RIEGO");
         cmbAltura.getItems().addAll("BAJA", "ALTA");
         cmbSistema.getItems().addAll("ASPERSION", "GOTEO");
         cmbSector.getItems().addAll("EXTERIOR", "INTERIOR");
 
-        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-
+        colCodigo.setCellValueFactory(
+                new PropertyValueFactory<>("codigo")
+        );
+        colEstado.setCellValueFactory(
+                new PropertyValueFactory<>("estado")
+        );
         colTipo.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
                         cellData.getValue() instanceof Poda
@@ -72,18 +75,20 @@ public class Controller {
         });
 
         colValor.setCellValueFactory(cellData ->
-                new SimpleObjectProperty<>(cellData.getValue().calcularValor())
+                new SimpleObjectProperty<>(
+                        cellData.getValue().calcularValor()
+                )
         );
 
         idtabla.setItems(lista);
+        cmbTipo.getSelectionModel().selectFirst();
         cambiarTipo();
         cargarDatos();
     }
 
     private void cargarDatos() {
         try {
-            lista.clear();
-            lista.addAll(dao.listar());
+            lista.setAll(repository.listar());
             mostrar("Datos cargados correctamente.", false);
         } catch (Exception error) {
             mostrar("Error al cargar: " + error.getMessage(), true);
@@ -98,7 +103,6 @@ public class Controller {
     public void cambiarTipo() {
         boolean tipoPoda = "PODA".equals(cmbTipo.getValue());
         boolean tipoRiego = "RIEGO".equals(cmbTipo.getValue());
-
         txfPlantas.setDisable(!tipoPoda);
         cmbAltura.setDisable(!tipoPoda);
         cmbSistema.setDisable(!tipoRiego);
@@ -111,96 +115,76 @@ public class Controller {
         String codigoSolicitante = txfCodigo.getText().trim();
         String nombre = txfNombre.getText().trim();
         String correo = txfCorreo.getText().trim();
-        if (tipo == null) {throw new IllegalArgumentException(
-                    "Seleccione un tipo.");
+
+        if (tipo == null) {
+            throw new IllegalArgumentException("Seleccione un tipo.");
         }
-        if (descripcion.isEmpty()) {throw new IllegalArgumentException(
-                    "Ingrese una descripción.");
+        if (descripcion.isEmpty()) {throw new IllegalArgumentException("Ingrese una descripción.");
         }
-        if (codigoSolicitante.isEmpty()) {throw new IllegalArgumentException(
-                    "Ingrese el código del solicitante.");
+        if (codigoSolicitante.isEmpty()) {throw new IllegalArgumentException("Ingrese el código del solicitante.");
         }
-        if (nombre.isEmpty()) {throw new IllegalArgumentException(
-                    "Ingrese el nombre del solicitante.");
+        if (nombre.isEmpty()) {throw new IllegalArgumentException("Ingrese el nombre del solicitante.");
         }
-        if (correo.isEmpty()) {throw new IllegalArgumentException(
-                    "Ingrese el correo del solicitante.");
+        if (correo.isEmpty()) {throw new IllegalArgumentException("Ingrese el correo del solicitante.");
         }
+
         Solicitante solicitante = new Solicitante(codigoSolicitante, nombre, correo);
-        String codigoOrden = generarCodigoOrden();
+
+        String codigoOrden = repository.generarCodigoOrden();
+
         int cantidadDeVisitas = 1;
         String estado = "Pendiente";
+
         if ("PODA".equals(tipo)) {
             String plantasTexto = txfPlantas.getText().trim();
             String altura = cmbAltura.getValue();
+
             if (plantasTexto.isEmpty()) {
                 throw new IllegalArgumentException("Ingrese la cantidad de plantas.");
             }
             if (altura == null) {
                 throw new IllegalArgumentException("Seleccione la altura.");
             }
+
             int plantas;
-            try {plantas = Integer.parseInt(plantasTexto);
-            } catch (NumberFormatException error) {throw new IllegalArgumentException
-                    ("La cantidad de plantas debe ser un número entero.");
+            try {
+                plantas = Integer.parseInt(plantasTexto);
+            } catch (NumberFormatException error) {
+                throw new IllegalArgumentException("La cantidad de plantas debe ser un número entero.");
             }
-            if (plantas <= 0) {throw new IllegalArgumentException
-                    ("La cantidad de plantas debe ser mayor que 0.");
+            if (plantas <= 0) {
+                throw new IllegalArgumentException("La cantidad de plantas debe ser mayor que 0.");
             }
-            return new Poda(
-                    codigoOrden,
-                    descripcion,
-                    cantidadDeVisitas,
-                    estado,
-                    plantas,
-                    altura,
-                    solicitante
-            );
+            return new Poda(codigoOrden, descripcion, cantidadDeVisitas,
+                    estado, plantas, altura, solicitante);
         }
+
         if ("RIEGO".equals(tipo)) {
             String sistema = cmbSistema.getValue();
             String sector = cmbSector.getValue();
-            if (sistema == null) {throw new IllegalArgumentException
-                    ("Seleccione el sistema de riego.");
+
+            if (sistema == null) {
+                throw new IllegalArgumentException("Seleccione el sistema de riego.");
             }
-            if (sector == null) {throw new IllegalArgumentException
-                    ("Seleccione el sector.");
+
+            if (sector == null) {
+                throw new IllegalArgumentException("Seleccione el sector.");
             }
-            return new Riego(
-                    codigoOrden,
-                    descripcion,
-                    cantidadDeVisitas,
-                    estado,
-                    sistema,
-                    sector,
-                    solicitante
-            );
+
+            return new Riego(codigoOrden, descripcion, cantidadDeVisitas,
+                    estado, sistema, sector, solicitante);
         }
         throw new IllegalArgumentException("Tipo de orden no válido.");
     }
 
-    private String generarCodigoOrden() {
-        int mayor = 0;
-        for (OrdenJardineria orden : dao.listar()) {
-            int numero = Integer.parseInt(orden.getCodigo().substring(4));
-            if (numero > mayor) {
-                mayor = numero;
-            }
-        }
-        if (mayor == 9999) {
-            throw new IllegalStateException("Se agotaron los códigos de órdenes.");
-        }
-        return String.format("JAR-%04d", mayor + 1);
-    }
-
     @FXML
     public void agregar() {
-        try {OrdenJardineria nueva = leerFormulario();
-            dao.guardar(nueva);
-            lista.clear();
-            lista.addAll(dao.listar());
+        try {
+            OrdenJardineria nueva = leerFormulario();
+            repository.guardar(nueva);
+            lista.setAll(repository.listar());
             limpiar();
-            mostrar("Registrado correctamente.",false);
+            mostrar("Registrado correctamente.", false);
         } catch (IllegalArgumentException error) {
             mostrar(error.getMessage(), true);
         } catch (Exception error) {
@@ -210,11 +194,9 @@ public class Controller {
 
     private void actualizarTabla() {
         try {
-            lista.clear();
-            lista.addAll(dao.listar());
+            lista.setAll(repository.listar());
         } catch (Exception error) {
-            mostrar("Error al actualizar: " + error.getMessage(), true
-            );
+            mostrar("Error al actualizar: " + error.getMessage(), true);
         }
     }
 
@@ -223,10 +205,9 @@ public class Controller {
         OrdenJardineria elegido = idtabla.getSelectionModel().getSelectedItem();
         if (elegido == null) {
             mostrar("Seleccione un elemento.", true);
-            return;
         }
         try {
-            dao.eliminar(elegido.getCodigo());
+            repository.eliminar(elegido.getCodigo());
             actualizarTabla();
             mostrar("Eliminado correctamente.", false);
         } catch (IllegalArgumentException error) {
@@ -242,11 +223,7 @@ public class Controller {
         txfCorreo.clear();
         txfDescripcion.clear();
         txfPlantas.clear();
-        cmbAltura.setValue(null);
-        cmbSistema.setValue(null);
-        cmbSector.setValue(null);
         cmbTipo.getSelectionModel().selectFirst();
         cambiarTipo();
-
     }
 }
