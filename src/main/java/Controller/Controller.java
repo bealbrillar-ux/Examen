@@ -1,4 +1,3 @@
-
 package Controller;
 
 import Repository.Repository;
@@ -128,7 +127,7 @@ public class Controller {
         if (correo.isEmpty()) {throw new IllegalArgumentException("Ingrese el correo del solicitante.");
         }
 
-        Solicitante solicitante = new Solicitante(codigoSolicitante, nombre, correo);
+        Solicitante solicitante = repository.validarSolicitante(codigoSolicitante, nombre, correo);
 
         String codigoOrden = repository.generarCodigoOrden();
 
@@ -205,6 +204,7 @@ public class Controller {
         OrdenJardineria elegido = idtabla.getSelectionModel().getSelectedItem();
         if (elegido == null) {
             mostrar("Seleccione un elemento.", true);
+            return;
         }
         try {
             repository.eliminar(elegido.getCodigo());

@@ -1,18 +1,49 @@
 
 package Repository;
 
+import Conexion.ConexionMySQL;
 import DAO.JardineriaDAO;
+import DAO.SolicitanteDAO;
+import DAO.SolicitanteMySQLDAO;
 import DAO.jardineriaMySQLDAO;
 import model.OrdenJardineria;
+import model.Solicitante;
 
 import java.util.List;
 
 public class Repository {
 
     private final JardineriaDAO dao;
+    private final SolicitanteDAO sdao;
 
     public Repository() {
         this.dao = new jardineriaMySQLDAO();
+        this.sdao = new SolicitanteMySQLDAO();
+    }
+
+    public Solicitante validarSolicitante(String codigo, String nombre, String correo) {
+
+        Solicitante ingresado = new Solicitante(codigo, nombre, correo);
+        Solicitante existente = sdao.buscarPorNombreYCorreo(
+                ingresado.getNombre(), ingresado.getCorreo());
+
+        if (existente != null) {
+            if (!existente.getCodigo().equals(ingresado.getCodigo())) {
+                throw new IllegalArgumentException(
+                        "El solicitante ya está registrado. Debe ingresar su código de usuario.");
+            }
+            return existente;
+        }
+
+        if (sdao.existeCorreo(ingresado.getCorreo())) {
+            throw new IllegalArgumentException(
+                    "El correo ya está registrado con otro nombre.");
+        }
+        if (sdao.existeCodigo(ingresado.getCodigo())) {
+            throw new IllegalArgumentException(
+                    "El código " + ingresado.getCodigo() + " ya está en uso.");
+        }
+        return ingresado;
     }
 
     public List<OrdenJardineria> listar() {
